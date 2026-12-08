@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Christmas campaign — intro + mailbox prototype</title>
+    <title>Christmas campaign — HO HO HO intro</title>
     <link rel="preload" as="image" href="wow-health-logo.svg" />
     <link rel="preload" as="image" href="ho1h.png" />
     <link rel="preload" as="image" href="ho1o.png" />
@@ -24,8 +24,9 @@
       * { box-sizing: border-box; }
       html, body {
         margin: 0;
-        min-height: 100%;
-        background: var(--cream);
+        height: 100%;
+        overflow: hidden;
+        background: var(--intro-cream);
         color: var(--ink);
         font-family: "Times New Roman", Times, serif;
       }
@@ -33,15 +34,9 @@
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding: 24px 16px 48px;
-      }
-      body.is-intro {
-        overflow: hidden;
         padding: 0;
       }
-      body.is-intro .review {
-        visibility: hidden;
-      }
+      .review { display: none; }
       h1 {
         margin: 0 0 8px;
         font-size: 22px;
@@ -72,12 +67,6 @@
         pointer-events: auto;
         visibility: visible;
       }
-      .intro.is-exit {
-        opacity: 0;
-        visibility: visible;
-        pointer-events: none;
-        transition: opacity 0.7s ease;
-      }
       .intro-logo {
         position: absolute;
         left: 50%;
@@ -88,8 +77,8 @@
         opacity: 0;
       }
       .intro.is-animating .intro-logo {
-        animation: fade-in 0.7s ease forwards;
-        animation-delay: 0.4s;
+        animation: fade-in 0.28s ease forwards;
+        animation-delay: 0.06s;
       }
       .intro.is-logo .intro-logo { opacity: 1; animation: none; }
       .intro-type {
@@ -143,60 +132,60 @@
         opacity: 0;
       }
       .intro.is-animating .l-ho1h .st-left {
-        animation: draw 0.34s ease-out forwards;
-        animation-delay: 1.05s;
+        animation: draw 0.16s ease-out forwards;
+        animation-delay: 0.38s;
       }
       .intro.is-animating .l-ho1h .st-bar {
-        animation: draw 0.16s ease-out forwards;
-        animation-delay: 1.34s;
+        animation: draw 0.08s ease-out forwards;
+        animation-delay: 0.52s;
       }
       .intro.is-animating .l-ho1h .st-right {
-        animation: draw 0.3s ease-out forwards;
-        animation-delay: 1.48s;
+        animation: draw 0.14s ease-out forwards;
+        animation-delay: 0.58s;
       }
       .intro.is-animating .l-ho1o .st-o {
-        animation: draw 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-        animation-delay: 1.76s;
+        animation: draw 0.26s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        animation-delay: 0.7s;
       }
       .intro.is-animating .l-ho2h .st-left {
-        animation: draw 0.34s ease-out forwards;
-        animation-delay: 2.28s;
+        animation: draw 0.16s ease-out forwards;
+        animation-delay: 0.92s;
       }
       .intro.is-animating .l-ho2h .st-bar {
-        animation: draw 0.16s ease-out forwards;
-        animation-delay: 2.56s;
+        animation: draw 0.08s ease-out forwards;
+        animation-delay: 1.06s;
       }
       .intro.is-animating .l-ho2h .st-right {
-        animation: draw 0.3s ease-out forwards;
-        animation-delay: 2.7s;
+        animation: draw 0.14s ease-out forwards;
+        animation-delay: 1.12s;
       }
       .intro.is-animating .l-ho2o .st-o {
-        animation: draw 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-        animation-delay: 2.98s;
+        animation: draw 0.26s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        animation-delay: 1.24s;
       }
       .intro.is-animating .l-ho3h .st-left {
-        animation: draw 0.44s ease-out forwards;
-        animation-delay: 3.5s;
+        animation: draw 0.2s ease-out forwards;
+        animation-delay: 1.46s;
       }
       .intro.is-animating .l-ho3h .st-bar {
-        animation: draw 0.22s ease-out forwards;
-        animation-delay: 3.9s;
+        animation: draw 0.1s ease-out forwards;
+        animation-delay: 1.64s;
       }
       .intro.is-animating .l-ho3h .st-right {
-        animation: draw 0.38s ease-out forwards;
-        animation-delay: 4.08s;
+        animation: draw 0.16s ease-out forwards;
+        animation-delay: 1.72s;
       }
       .intro.is-animating .l-ho3o .st-o {
-        animation: draw 0.62s cubic-bezier(0.4, 0, 0.2, 1) forwards;
-        animation-delay: 4.46s;
+        animation: draw 0.3s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        animation-delay: 1.86s;
       }
       .intro.is-animating .l-ho3bang .st-bang {
-        animation: draw 0.3s ease-out forwards;
-        animation-delay: 5.08s;
+        animation: draw 0.14s ease-out forwards;
+        animation-delay: 2.12s;
       }
       .intro.is-animating .l-ho3bang .dot {
-        animation: pop-dot 0.2s ease-out forwards;
-        animation-delay: 5.34s;
+        animation: pop-dot 0.12s ease-out forwards;
+        animation-delay: 2.24s;
       }
       @keyframes draw {
         to { stroke-dashoffset: 0; }
@@ -219,7 +208,7 @@
         pointer-events: none;
         opacity: 0;
       }
-      .intro.is-snow .intro-snow { opacity: 1; transition: opacity 0.8s ease; }
+      .intro.is-snow .intro-snow { opacity: 1; transition: opacity 0.35s ease; }
       .intro-snow .flake {
         background: radial-gradient(circle at 35% 30%, #fff 0%, rgba(255, 255, 255, 0.82) 38%, rgba(214, 224, 232, 0) 70%);
         box-shadow: 0 0 1.5px rgba(255, 255, 255, 0.7);
@@ -240,11 +229,41 @@
         padding: 8px 4px;
       }
       .intro.is-animating .skip {
-        animation: fade-in 0.45s ease forwards;
-        animation-delay: 0.9s;
+        animation: fade-in 0.3s ease forwards;
+        animation-delay: 0.2s;
       }
-      .skip:hover { color: var(--ink); }
-      .skip:focus-visible {
+      .intro.is-done .skip {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        animation: none;
+      }
+      .replay {
+        position: absolute;
+        right: 28px;
+        bottom: 28px;
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--skip);
+        font: 400 13px/1.2 "Times New Roman", Times, serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        cursor: pointer;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        padding: 8px 4px;
+      }
+      .intro.is-done .replay {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+      .skip:hover,
+      .replay:hover { color: var(--ink); }
+      .skip:focus-visible,
+      .replay:focus-visible {
         outline: 2px solid var(--gold);
         outline-offset: 4px;
       }
@@ -442,12 +461,7 @@
         border-color: var(--burgundy);
         color: var(--burgundy);
       }
-      .review {
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        width: 100%;
-      }
+      .review { display: none; }
 
       @media (max-width: 700px) {
         .intro-type { width: min(94vw, 560px); top: 54%; }
@@ -457,7 +471,8 @@
           height: 58%;
           top: 24%;
         }
-        .skip {
+        .skip,
+        .replay {
           right: 50%;
           transform: translateX(50%);
           bottom: max(20px, env(safe-area-inset-bottom));
@@ -472,18 +487,17 @@
         }
         .intro-logo,
         .ho-solid,
-        .skip,
         .dot {
           animation: none !important;
           opacity: 1 !important;
           transform: none;
         }
+        .skip { animation: none !important; }
         .draw {
           animation: none !important;
           stroke-dashoffset: 0 !important;
         }
         .intro.is-snow .intro-snow { opacity: 0; }
-        .intro.is-exit { transition: opacity 0.35s ease; }
       }
     </style>
   </head>
@@ -580,6 +594,7 @@
 
       <div class="intro-snow snow" id="intro-snow"></div>
       <button class="skip" id="skip" type="button">Skip Intro</button>
+      <button class="replay" id="replay" type="button">Replay</button>
     </div>
 
     <div class="review">
@@ -669,20 +684,16 @@
         layer.appendChild(frag);
       }
 
-      function finishIntro() {
+      const drawnClasses = [
+        "is-logo", "is-snow",
+        "is-drawn-1h", "is-drawn-1o",
+        "is-drawn-2h", "is-drawn-2o",
+        "is-drawn-3h", "is-drawn-3o", "is-drawn-3b",
+      ];
+
+      function completeIntro() {
         clearIntroTimers();
-        intro.classList.add(
-          "is-logo",
-          "is-drawn-1h", "is-drawn-1o",
-          "is-drawn-2h", "is-drawn-2o",
-          "is-drawn-3h", "is-drawn-3o", "is-drawn-3b",
-          "is-exit"
-        );
-        later(() => {
-          intro.classList.remove("is-on", "is-animating", "is-snow", "is-exit", "is-logo");
-          intro.setAttribute("aria-hidden", "true");
-          document.body.classList.remove("is-intro");
-        }, reduce ? 320 : 720);
+        intro.classList.add(...drawnClasses, "is-done");
       }
 
       function startIntro() {
@@ -693,25 +704,19 @@
         void intro.offsetWidth;
         intro.classList.add("is-animating");
         if (reduce) {
-          intro.classList.add(
-            "is-logo",
-            "is-drawn-1h", "is-drawn-1o",
-            "is-drawn-2h", "is-drawn-2o",
-            "is-drawn-3h", "is-drawn-3o", "is-drawn-3b"
-          );
-          later(finishIntro, 1600);
+          completeIntro();
           return;
         }
-        later(() => intro.classList.add("is-logo"), 1100);
-        later(() => intro.classList.add("is-drawn-1h"), 1780);
-        later(() => intro.classList.add("is-drawn-1o"), 2260);
-        later(() => intro.classList.add("is-drawn-2h"), 3000);
-        later(() => intro.classList.add("is-drawn-2o"), 3480);
-        later(() => intro.classList.add("is-snow"), 3600);
-        later(() => intro.classList.add("is-drawn-3h"), 4460);
-        later(() => intro.classList.add("is-drawn-3o"), 5080);
-        later(() => intro.classList.add("is-drawn-3b"), 5540);
-        later(finishIntro, 7200);
+        later(() => intro.classList.add("is-logo"), 340);
+        later(() => intro.classList.add("is-drawn-1h"), 720);
+        later(() => intro.classList.add("is-drawn-1o"), 960);
+        later(() => intro.classList.add("is-snow"), 1100);
+        later(() => intro.classList.add("is-drawn-2h"), 1260);
+        later(() => intro.classList.add("is-drawn-2o"), 1500);
+        later(() => intro.classList.add("is-drawn-3h"), 1880);
+        later(() => intro.classList.add("is-drawn-3o"), 2160);
+        later(() => intro.classList.add("is-drawn-3b"), 2360);
+        later(completeIntro, 2500);
       }
 
       function setPressed(state) {
@@ -757,13 +762,11 @@
       }
 
       if (!reduce) {
-        spawnSnow(document.getElementById("snow-back"), 18, 2, 5, 10, 18, 0.45);
-        spawnSnow(document.getElementById("snow-front"), 12, 4, 9, 7, 13, 0.28);
         spawnSnow(document.getElementById("intro-snow"), 22, 3, 8, 8, 15, 0.55);
       }
 
-      skip.addEventListener("click", finishIntro);
-      document.querySelector("[data-replay]").addEventListener("click", startIntro);
+      skip.addEventListener("click", completeIntro);
+      document.getElementById("replay").addEventListener("click", startIntro);
       hit.addEventListener("click", play);
       buttons.forEach((b) => {
         b.addEventListener("click", () => {
