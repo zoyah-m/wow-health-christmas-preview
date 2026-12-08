@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Christmas campaign — intro + mailbox prototype</title>
+    <link rel="preload" as="image" href="wow-health-logo.svg" />
+    <link rel="preload" as="image" href="ho1h.png" />
+    <link rel="preload" as="image" href="ho1o.png" />
+    <link rel="preload" as="image" href="ho2h.png" />
+    <link rel="preload" as="image" href="ho2o.png" />
+    <link rel="preload" as="image" href="ho3h.png" />
+    <link rel="preload" as="image" href="ho3o.png" />
+    <link rel="preload" as="image" href="ho3bang.png" />
+    <style>
+      :root {
+        --cream: #faf8f3;
+        --intro-cream: #f6f2e8;
+        --burgundy: #7a1c28;
+        --gold: #b88c3a;
+        --ink: #281f1c;
+        --skip: #8a8176;
+      }
+      * { box-sizing: border-box; }
+      html, body {
+        margin: 0;
+        min-height: 100%;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: "Times New Roman", Times, serif;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        padding: 24px 16px 48px;
+      }
+      body.is-intro {
+        overflow: hidden;
+        padding: 0;
+      }
+      body.is-intro .review {
+        visibility: hidden;
+      }
+      h1 {
+        margin: 0 0 8px;
+        font-size: 22px;
+        font-weight: 400;
+        letter-spacing: 0.04em;
+        color: var(--burgundy);
+      }
+      .note {
+        margin: 0 0 20px;
+        max-width: 520px;
+        text-align: center;
+        font-size: 14px;
+        color: #4e4e4e;
+      }
+
+      /* —— Intro —— */
+      .intro {
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+        background: var(--intro-cream);
+        opacity: 0;
+        pointer-events: none;
+        visibility: hidden;
+      }
+      .intro.is-on {
+        opacity: 1;
+        pointer-events: auto;
+        visibility: visible;
+      }
+      .intro.is-exit {
+        opacity: 0;
+        visibility: visible;
+        pointer-events: none;
+        transition: opacity 0.7s ease;
+      }
+      .intro-logo {
+        position: absolute;
+        left: 50%;
+        top: 9.8%;
+        width: min(158px, 42vw);
+        height: auto;
+        transform: translateX(-50%);
+        opacity: 0;
+      }
+      .intro.is-animating .intro-logo {
+        animation: fade-in 0.7s ease forwards;
+        animation-delay: 0.4s;
+      }
+      .intro.is-logo .intro-logo { opacity: 1; animation: none; }
+      .intro-type {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        width: min(42.4vw, 720px);
+        transform: translate(-50%, -50%);
+        line-height: 0;
+      }
+      .intro-type svg,
+      .ho-solid {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .ho {
+        position: relative;
+        width: 100%;
+        padding-top: calc(883 / 1400 * 100%);
+      }
+      .ho + .ho {
+        position: absolute;
+        inset: 0;
+        padding-top: 0;
+      }
+      .ho-solid {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .intro.is-drawn-1h .l-ho1h .ho-solid,
+      .intro.is-drawn-1o .l-ho1o .ho-solid,
+      .intro.is-drawn-2h .l-ho2h .ho-solid,
+      .intro.is-drawn-2o .l-ho2o .ho-solid,
+      .intro.is-drawn-3h .l-ho3h .ho-solid,
+      .intro.is-drawn-3o .l-ho3o .ho-solid,
+      .intro.is-drawn-3b .l-ho3bang .ho-solid {
+        opacity: 1;
+        transition: opacity 0.12s ease;
+      }
+      .draw {
+        fill: none;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-dasharray: 1;
+        stroke-dashoffset: 1;
+      }
+      .dot {
+        opacity: 0;
+      }
+      .intro.is-animating .l-ho1h .st-left {
+        animation: draw 0.34s ease-out forwards;
+        animation-delay: 1.05s;
+      }
+      .intro.is-animating .l-ho1h .st-bar {
+        animation: draw 0.16s ease-out forwards;
+        animation-delay: 1.34s;
+      }
+      .intro.is-animating .l-ho1h .st-right {
+        animation: draw 0.3s ease-out forwards;
+        animation-delay: 1.48s;
+      }
+      .intro.is-animating .l-ho1o .st-o {
+        animation: draw 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        animation-delay: 1.76s;
+      }
+      .intro.is-animating .l-ho2h .st-left {
+        animation: draw 0.34s ease-out forwards;
+        animation-delay: 2.28s;
+      }
+      .intro.is-animating .l-ho2h .st-bar {
+        animation: draw 0.16s ease-out forwards;
+        animation-delay: 2.56s;
+      }
+      .intro.is-animating .l-ho2h .st-right {
+        animation: draw 0.3s ease-out forwards;
+        animation-delay: 2.7s;
+      }
+      .intro.is-animating .l-ho2o .st-o {
+        animation: draw 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        animation-delay: 2.98s;
+      }
+      .intro.is-animating .l-ho3h .st-left {
+        animation: draw 0.44s ease-out forwards;
+        animation-delay: 3.5s;
+      }
+      .intro.is-animating .l-ho3h .st-bar {
+        animation: draw 0.22s ease-out forwards;
+        animation-delay: 3.9s;
+      }
+      .intro.is-animating .l-ho3h .st-right {
+        animation: draw 0.38s ease-out forwards;
+        animation-delay: 4.08s;
+      }
+      .intro.is-animating .l-ho3o .st-o {
+        animation: draw 0.62s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        animation-delay: 4.46s;
+      }
+      .intro.is-animating .l-ho3bang .st-bang {
+        animation: draw 0.3s ease-out forwards;
+        animation-delay: 5.08s;
+      }
+      .intro.is-animating .l-ho3bang .dot {
+        animation: pop-dot 0.2s ease-out forwards;
+        animation-delay: 5.34s;
+      }
+      @keyframes draw {
+        to { stroke-dashoffset: 0; }
+      }
+      @keyframes fade-in {
+        to { opacity: 1; }
+      }
+      @keyframes pop-dot {
+        from { opacity: 0; transform: scale(0.4); }
+        to { opacity: 1; transform: scale(1); }
+      }
+      .intro-snow {
+        position: absolute;
+        left: 50%;
+        top: 22%;
+        width: min(64vw, 920px);
+        height: 58%;
+        transform: translateX(-50%);
+        overflow: hidden;
+        pointer-events: none;
+        opacity: 0;
+      }
+      .intro.is-snow .intro-snow { opacity: 1; transition: opacity 0.8s ease; }
+      .intro-snow .flake {
+        background: radial-gradient(circle at 35% 30%, #fff 0%, rgba(255, 255, 255, 0.82) 38%, rgba(214, 224, 232, 0) 70%);
+        box-shadow: 0 0 1.5px rgba(255, 255, 255, 0.7);
+      }
+      .skip {
+        position: absolute;
+        right: 28px;
+        bottom: 28px;
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: var(--skip);
+        font: 400 13px/1.2 "Times New Roman", Times, serif;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        cursor: pointer;
+        opacity: 0;
+        padding: 8px 4px;
+      }
+      .intro.is-animating .skip {
+        animation: fade-in 0.45s ease forwards;
+        animation-delay: 0.9s;
+      }
+      .skip:hover { color: var(--ink); }
+      .skip:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 4px;
+      }
+
+      /* —— Mailbox —— */
+      .stage {
+        position: relative;
+        width: min(390px, 100%);
+        aspect-ratio: 600 / 1024;
+        overflow: hidden;
+        border-radius: 20px;
+        box-shadow: 0 24px 60px rgba(40, 20, 20, 0.18);
+        background: #e8e4da;
+      }
+      .mailbox {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+      }
+      .mailbox-door {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 43.75%;
+        object-fit: cover;
+        object-position: top;
+        z-index: 4;
+        pointer-events: none;
+      }
+      .slot-clip {
+        position: absolute;
+        left: 18.4%;
+        top: 42.3%;
+        width: 66.2%;
+        height: 56%;
+        overflow: hidden;
+        z-index: 3;
+        pointer-events: none;
+      }
+      .envelope {
+        position: absolute;
+        left: 7%;
+        top: 0;
+        width: 86%;
+        height: auto;
+        transform: translate3d(0, -102%, 0);
+        filter: drop-shadow(0 10px 14px rgba(20, 8, 8, 0.32));
+        will-change: transform;
+      }
+      .stage.is-peek .envelope {
+        transform: translate3d(0, -78%, 0);
+        transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .stage.is-out .envelope,
+      .stage.is-open .envelope {
+        transform: translate3d(0, 0, 0);
+        animation: none;
+      }
+      .stage.is-playing .envelope {
+        animation: slide-out 1.85s cubic-bezier(0.22, 0.9, 0.28, 1) forwards;
+      }
+      @keyframes slide-out {
+        0% { transform: translate3d(0, -102%, 0); }
+        78% { transform: translate3d(0, 1.6%, 0); }
+        100% { transform: translate3d(0, 0, 0); }
+      }
+      .hit {
+        position: absolute;
+        left: 42%;
+        top: 24%;
+        width: 16%;
+        height: 9%;
+        border: 0;
+        padding: 0;
+        background: transparent;
+        border-radius: 50%;
+        cursor: pointer;
+        z-index: 6;
+      }
+      .hit:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 4px;
+      }
+      .stage.is-playing .hit,
+      .stage.is-peek .hit,
+      .stage.is-out .hit {
+        transform: scale(0.92);
+      }
+      .snow {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      .snow-back { z-index: 2; }
+      .snow-front { z-index: 5; }
+      .flake {
+        position: absolute;
+        top: -8%;
+        border-radius: 50%;
+        background: radial-gradient(circle at 35% 30%, #fff 0%, rgba(255, 255, 255, 0.7) 42%, rgba(255, 255, 255, 0) 70%);
+        animation-name: fall;
+        animation-timing-function: linear;
+        animation-iteration-count: infinite;
+        will-change: transform;
+      }
+      @keyframes fall {
+        0% { transform: translate3d(0, -10%, 0); }
+        100% { transform: translate3d(var(--drift), 115vh, 0); }
+      }
+      .letter {
+        position: absolute;
+        inset: 0;
+        z-index: 7;
+        display: flex;
+        align-items: stretch;
+        justify-content: center;
+        padding: 18px;
+        background: var(--cream);
+        opacity: 0;
+        pointer-events: none;
+        transform: translateY(16px);
+      }
+      .stage.is-open .letter {
+        opacity: 1;
+        pointer-events: auto;
+        transform: none;
+        transition: opacity 0.55s ease, transform 0.55s ease;
+      }
+      .card {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        padding: 22px 18px 28px;
+        border: 3px solid var(--burgundy);
+        outline: 1px solid var(--gold);
+        outline-offset: -10px;
+        background: #fcf7ef;
+      }
+      .card img { width: 78%; max-width: 280px; margin-bottom: 12px; }
+      .kicker {
+        margin: 0;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        color: var(--burgundy);
+      }
+      .off {
+        margin: 10px 0 8px;
+        font-size: 48px;
+        font-weight: 400;
+        color: var(--gold);
+        line-height: 1;
+      }
+      .mem { margin: 0; font-size: 18px; }
+      .code-label {
+        margin: 22px 0 0;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        color: var(--burgundy);
+      }
+      .code { margin: 6px 0 22px; font-size: 22px; font-weight: 700; }
+      .cta {
+        appearance: none;
+        border: 0;
+        border-radius: 999px;
+        padding: 12px 28px;
+        background: var(--gold);
+        color: #fff;
+        font: 600 14px/1.2 "Times New Roman", Times, serif;
+      }
+      .controls {
+        display: flex;
+        gap: 10px;
+        margin-top: 18px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .controls button {
+        appearance: none;
+        border: 1px solid #d7cfc4;
+        background: #fff;
+        color: var(--ink);
+        border-radius: 999px;
+        padding: 8px 14px;
+        font: 14px/1.2 "Times New Roman", Times, serif;
+        cursor: pointer;
+      }
+      .controls button[aria-pressed="true"] {
+        border-color: var(--burgundy);
+        color: var(--burgundy);
+      }
+      .review {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+      }
+
+      @media (max-width: 700px) {
+        .intro-type { width: min(94vw, 560px); top: 54%; }
+        .intro-logo { width: min(132px, 48vw); top: 7.2vh; }
+        .intro-snow {
+          width: 100%;
+          height: 58%;
+          top: 24%;
+        }
+        .skip {
+          right: 50%;
+          transform: translateX(50%);
+          bottom: max(20px, env(safe-area-inset-bottom));
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .flake { animation: none; display: none; }
+        .stage.is-playing .envelope {
+          animation: none;
+          transform: translate3d(0, 0, 0);
+        }
+        .intro-logo,
+        .ho-solid,
+        .skip,
+        .dot {
+          animation: none !important;
+          opacity: 1 !important;
+          transform: none;
+        }
+        .draw {
+          animation: none !important;
+          stroke-dashoffset: 0 !important;
+        }
+        .intro.is-snow .intro-snow { opacity: 0; }
+        .intro.is-exit { transition: opacity 0.35s ease; }
+      }
+    </style>
+  </head>
+  <body class="is-intro">
+    <div class="intro is-on" id="intro" role="dialog" aria-label="Christmas intro">
+      <img class="intro-logo" src="wow-health-logo.svg" alt="WoW Health" />
+
+      <div class="intro-type" aria-hidden="true">
+        <div class="ho l-ho1h">
+          <svg viewBox="0 0 1400 883" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <defs>
+              <pattern id="p1h" width="1400" height="883" patternUnits="userSpaceOnUse">
+                <image href="ho1h.png" xlink:href="ho1h.png" width="1400" height="883" />
+              </pattern>
+            </defs>
+            <path class="draw st-left" pathLength="1" stroke="url(#p1h)" stroke-width="120" d="M448 52C430 140 432 210 452 272" />
+            <path class="draw st-bar" pathLength="1" stroke="url(#p1h)" stroke-width="90" d="M412 178H528" />
+            <path class="draw st-right" pathLength="1" stroke="url(#p1h)" stroke-width="110" d="M515 55C505 140 510 215 520 272" />
+          </svg>
+          <img class="ho-solid" src="ho1h.png" alt="" />
+        </div>
+        <div class="ho l-ho1o">
+          <svg viewBox="0 0 1400 883" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <defs>
+              <pattern id="p1o" width="1400" height="883" patternUnits="userSpaceOnUse">
+                <image href="ho1o.png" xlink:href="ho1o.png" width="1400" height="883" />
+              </pattern>
+            </defs>
+            <path class="draw st-o" pathLength="1" stroke="url(#p1o)" stroke-width="110" d="M627 70C690 70 700 163 627 256C554 256 548 70 627 70Z" />
+          </svg>
+          <img class="ho-solid" src="ho1o.png" alt="" />
+        </div>
+        <div class="ho l-ho2h">
+          <svg viewBox="0 0 1400 883" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <defs>
+              <pattern id="p2h" width="1400" height="883" patternUnits="userSpaceOnUse">
+                <image href="ho2h.png" xlink:href="ho2h.png" width="1400" height="883" />
+              </pattern>
+            </defs>
+            <path class="draw st-left" pathLength="1" stroke="url(#p2h)" stroke-width="120" d="M175 318C155 400 158 480 185 528" />
+            <path class="draw st-bar" pathLength="1" stroke="url(#p2h)" stroke-width="90" d="M145 430H265" />
+            <path class="draw st-right" pathLength="1" stroke="url(#p2h)" stroke-width="110" d="M248 322C240 410 248 490 258 528" />
+          </svg>
+          <img class="ho-solid" src="ho2h.png" alt="" />
+        </div>
+        <div class="ho l-ho2o">
+          <svg viewBox="0 0 1400 883" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <defs>
+              <pattern id="p2o" width="1400" height="883" patternUnits="userSpaceOnUse">
+                <image href="ho2o.png" xlink:href="ho2o.png" width="1400" height="883" />
+              </pattern>
+            </defs>
+            <path class="draw st-o" pathLength="1" stroke="url(#p2o)" stroke-width="110" d="M355 360C412 364 420 450 355 536C292 532 290 356 355 360Z" />
+          </svg>
+          <img class="ho-solid" src="ho2o.png" alt="" />
+        </div>
+        <div class="ho l-ho3h">
+          <svg viewBox="0 0 1400 883" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <defs>
+              <pattern id="p3h" width="1400" height="883" patternUnits="userSpaceOnUse">
+                <image href="ho3h.png" xlink:href="ho3h.png" width="1400" height="883" />
+              </pattern>
+            </defs>
+            <path class="draw st-left" pathLength="1" stroke="url(#p3h)" stroke-width="220" d="M545 360C505 530 510 730 548 815" />
+            <path class="draw st-bar" pathLength="1" stroke="url(#p3h)" stroke-width="140" d="M500 640 750 610" />
+            <path class="draw st-right" pathLength="1" stroke="url(#p3h)" stroke-width="160" d="M720 355C700 530 720 720 745 785" />
+          </svg>
+          <img class="ho-solid" src="ho3h.png" alt="" />
+        </div>
+        <div class="ho l-ho3o">
+          <svg viewBox="0 0 1400 883" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <defs>
+              <pattern id="p3o" width="1400" height="883" patternUnits="userSpaceOnUse">
+                <image href="ho3o.png" xlink:href="ho3o.png" width="1400" height="883" />
+              </pattern>
+            </defs>
+            <path class="draw st-o" pathLength="1" stroke="url(#p3o)" stroke-width="180" d="M986 310C1090 320 1105 520 986 700C870 690 860 300 986 310Z" />
+          </svg>
+          <img class="ho-solid" src="ho3o.png" alt="" />
+        </div>
+        <div class="ho l-ho3bang">
+          <svg viewBox="0 0 1400 883" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+            <defs>
+              <pattern id="p3b" width="1400" height="883" patternUnits="userSpaceOnUse">
+                <image href="ho3bang.png" xlink:href="ho3bang.png" width="1400" height="883" />
+              </pattern>
+            </defs>
+            <path class="draw st-bang" pathLength="1" stroke="url(#p3b)" stroke-width="130" d="M1195 255C1185 380 1195 500 1210 575" />
+            <circle class="dot" cx="1230" cy="670" r="48" fill="url(#p3b)" />
+          </svg>
+          <img class="ho-solid" src="ho3bang.png" alt="" />
+        </div>
+      </div>
+
+      <div class="intro-snow snow" id="intro-snow"></div>
+      <button class="skip" id="skip" type="button">Skip Intro</button>
+    </div>
+
+    <div class="review">
+      <h1>Christmas mailbox prototype</h1>
+      <p class="note">
+        Intro plays first (cream, logo, handwritten HO HO HO, snow), then this mailbox.
+        Click the gold knob or Play animation. The envelope slides out of the slot.
+      </p>
+
+      <div class="stage" id="stage">
+        <img class="mailbox" src="mailbox.jpg" alt="Christmas mailbox, click to reveal" />
+        <div class="snow snow-back" id="snow-back" aria-hidden="true"></div>
+        <div class="slot-clip">
+          <img class="envelope" src="envelope.png" alt="" />
+        </div>
+        <img class="mailbox-door" src="mailbox-door.png" alt="" />
+        <div class="snow snow-front" id="snow-front" aria-hidden="true"></div>
+        <button class="hit" id="hit" type="button" aria-label="Click to reveal"></button>
+        <div class="letter" id="letter">
+          <article class="card">
+            <img src="sprig.png" alt="" />
+            <p class="kicker">YOUR CHRISTMAS GIFT HAS ARRIVED!</p>
+            <p class="off">20% OFF</p>
+            <p class="mem">WoW Health Comprehensive<br />Membership</p>
+            <p class="code-label">YOUR COUPON CODE</p>
+            <p class="code">WOW416698</p>
+            <button class="cta" type="button">Explore Your Membership</button>
+          </article>
+        </div>
+      </div>
+
+      <div class="controls" role="group" aria-label="Preview states">
+        <button type="button" data-replay>Replay intro</button>
+        <button type="button" data-state="idle" aria-pressed="true">1. Idle</button>
+        <button type="button" data-state="peek">2. Emerging</button>
+        <button type="button" data-state="out">3. Fully out</button>
+        <button type="button" data-state="open">4. Invitation</button>
+        <button type="button" data-state="play">Play animation</button>
+      </div>
+    </div>
+
+    <script>
+      const intro = document.getElementById("intro");
+      const skip = document.getElementById("skip");
+      const stage = document.getElementById("stage");
+      const envelope = stage.querySelector(".envelope");
+      const hit = document.getElementById("hit");
+      const buttons = [...document.querySelectorAll("[data-state]")];
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      let playing = false;
+      let playTimer;
+      let introTimers = [];
+
+      function later(fn, ms) {
+        const id = window.setTimeout(fn, ms);
+        introTimers.push(id);
+        return id;
+      }
+
+      function clearIntroTimers() {
+        introTimers.forEach((id) => window.clearTimeout(id));
+        introTimers = [];
+      }
+
+      function spawnSnow(layer, count, minSize, maxSize, minDur, maxDur, opacity) {
+        if (!layer) return;
+        const frag = document.createDocumentFragment();
+        for (let i = 0; i < count; i += 1) {
+          const flake = document.createElement("span");
+          flake.className = "flake";
+          const size = minSize + Math.random() * (maxSize - minSize);
+          const left = Math.random() * 100;
+          const dur = minDur + Math.random() * (maxDur - minDur);
+          const delay = -Math.random() * dur;
+          const drift = (Math.random() * 48 - 24).toFixed(1) + "px";
+          flake.style.cssText = [
+            "left:" + left + "%",
+            "width:" + size + "px",
+            "height:" + size + "px",
+            "opacity:" + (opacity * (0.45 + Math.random() * 0.55)).toFixed(2),
+            "animation-duration:" + dur.toFixed(1) + "s",
+            "animation-delay:" + delay.toFixed(1) + "s",
+            "--drift:" + drift,
+          ].join(";");
+          frag.appendChild(flake);
+        }
+        layer.appendChild(frag);
+      }
+
+      function finishIntro() {
+        clearIntroTimers();
+        intro.classList.add(
+          "is-logo",
+          "is-drawn-1h", "is-drawn-1o",
+          "is-drawn-2h", "is-drawn-2o",
+          "is-drawn-3h", "is-drawn-3o", "is-drawn-3b",
+          "is-exit"
+        );
+        later(() => {
+          intro.classList.remove("is-on", "is-animating", "is-snow", "is-exit", "is-logo");
+          intro.setAttribute("aria-hidden", "true");
+          document.body.classList.remove("is-intro");
+        }, reduce ? 320 : 720);
+      }
+
+      function startIntro() {
+        clearIntroTimers();
+        document.body.classList.add("is-intro");
+        intro.className = "intro is-on";
+        intro.setAttribute("aria-hidden", "false");
+        void intro.offsetWidth;
+        intro.classList.add("is-animating");
+        if (reduce) {
+          intro.classList.add(
+            "is-logo",
+            "is-drawn-1h", "is-drawn-1o",
+            "is-drawn-2h", "is-drawn-2o",
+            "is-drawn-3h", "is-drawn-3o", "is-drawn-3b"
+          );
+          later(finishIntro, 1600);
+          return;
+        }
+        later(() => intro.classList.add("is-logo"), 1100);
+        later(() => intro.classList.add("is-drawn-1h"), 1780);
+        later(() => intro.classList.add("is-drawn-1o"), 2260);
+        later(() => intro.classList.add("is-drawn-2h"), 3000);
+        later(() => intro.classList.add("is-drawn-2o"), 3480);
+        later(() => intro.classList.add("is-snow"), 3600);
+        later(() => intro.classList.add("is-drawn-3h"), 4460);
+        later(() => intro.classList.add("is-drawn-3o"), 5080);
+        later(() => intro.classList.add("is-drawn-3b"), 5540);
+        later(finishIntro, 7200);
+      }
+
+      function setPressed(state) {
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.state === state)));
+      }
+
+      function clearPlay() {
+        playing = false;
+        window.clearTimeout(playTimer);
+        envelope.style.animation = "none";
+      }
+
+      function show(state) {
+        clearPlay();
+        stage.classList.remove("is-playing", "is-peek", "is-out", "is-open");
+        envelope.style.animation = "none";
+        envelope.style.transform = "";
+        if (state === "peek") stage.classList.add("is-peek");
+        if (state === "out") stage.classList.add("is-out");
+        if (state === "open") stage.classList.add("is-out", "is-open");
+        setPressed(state);
+      }
+
+      function play() {
+        if (playing) return;
+        playing = true;
+        setPressed("play");
+        stage.classList.remove("is-peek", "is-out", "is-open");
+        envelope.style.animation = "none";
+        envelope.style.transform = "translate3d(0, -102%, 0)";
+        void envelope.offsetWidth;
+        stage.classList.add("is-playing");
+        envelope.style.animation = "";
+        playTimer = window.setTimeout(() => {
+          stage.classList.add("is-out");
+          setPressed("out");
+          playTimer = window.setTimeout(() => {
+            stage.classList.add("is-open");
+            playing = false;
+            setPressed("open");
+          }, 1400);
+        }, reduce ? 0 : 1900);
+      }
+
+      if (!reduce) {
+        spawnSnow(document.getElementById("snow-back"), 18, 2, 5, 10, 18, 0.45);
+        spawnSnow(document.getElementById("snow-front"), 12, 4, 9, 7, 13, 0.28);
+        spawnSnow(document.getElementById("intro-snow"), 22, 3, 8, 8, 15, 0.55);
+      }
+
+      skip.addEventListener("click", finishIntro);
+      document.querySelector("[data-replay]").addEventListener("click", startIntro);
+      hit.addEventListener("click", play);
+      buttons.forEach((b) => {
+        b.addEventListener("click", () => {
+          if (b.dataset.state === "play") play();
+          else show(b.dataset.state);
+        });
+      });
+
+      startIntro();
+    </script>
+  </body>
+</html>
